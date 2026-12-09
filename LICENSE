@@ -1,0 +1,20 @@
+DRAFT, NOT YET IN EFFECT: pending the authors' approval to publish. Not reviewed by a lawyer.
+
+From Orbit to Room Academic Research License (source-available; not an open-source license)
+
+Copyright (c) 2026 Dave MacDonald and Ryan Daugherty. All rights reserved.
+
+"Materials" means the original code, documentation and figures in this repository, excluding anything listed in
+THIRD_PARTY_NOTICES.md and any third-party content.
+
+1. The only permission granted: you may read the Materials, and run the code unmodified, for noncommercial academic
+   research, education, peer review and checking the published evaluation methods. Cite the paper when you do.
+2. Everything else needs prior written permission from both copyright holders, including: any commercial use; copying
+   beyond what running the code requires; redistribution; modification or derivative works; incorporation into any
+   product, service or system; and use of any of the Materials to train, fine-tune or evaluate a commercial model.
+3. The figures, including any showing UC Davis campus drawings or imagery, may not be reused or reproduced.
+4. No patent rights and no license to any trained model are granted, expressly or by implication.
+5. Where terms of a hosting service give its users rights (for example viewing or forking within that service), those
+   terms apply to that extent only.
+6. THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT PERMITTED BY LAW,
+   THE COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE MATERIALS OR THEIR USE.

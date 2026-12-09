@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the paper."
+title: "From Orbit to Room: Toward Geospatial Digital Twins from Architectural Drawings and Global Building Footprints"
+authors:
+  - family-names: MacDonald
+    given-names: Dave
+    affiliation: "University of California, Davis"
+  - family-names: Daugherty
+    given-names: Ryan
+    affiliation: "University of California, Davis"
+date-released: "2026-12-08"
+repository-code: "https://github.com/dMac716/orbit-to-room"

@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
+<title>From Orbit to Room</title><style>
+:root{--bg:#0b1220;--panel:#131f38;--line:#26344d;--ink:#e8eef7;--mute:#9fb0c9;--blue:#6fb0ff;--orange:#f2a33a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:#060b16ee;display:flex;gap:22px;flex-wrap:wrap;padding:12px 28px}nav a{color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
+section,header{max-width:1100px;margin:0 auto;padding:40px 24px 8px;scroll-margin-top:50px}h1{font-size:40px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}h2{margin:0 0 6px}
+p.sub,.note{color:var(--mute)}.note{font-size:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border-radius:12px;padding:20px}.card b{display:block;font-size:34px}.card span{color:var(--mute);font-size:14px}
+figure{margin:20px 0}img{width:100%;background:#fff;border-radius:10px;cursor:zoom-in;display:block}figcaption{color:var(--mute);font-size:14px;padding-top:8px}
+.bar{display:grid;grid-template-columns:230px 1fr 56px;gap:12px;align-items:center;margin:8px 0}.bar i{display:block;height:16px;border-radius:4px;background:var(--blue)}.bar.alt i{background:var(--orange)}
+.tabs button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}.tabs button[aria-pressed=true]{background:#1f5fbf}
+dialog{max-width:96vw;max-height:96vh;border:0;padding:0;background:#fff}dialog img{max-height:94vh;width:auto;max-width:96vw;cursor:zoom-out}footer{text-align:center;color:var(--mute);padding:40px;font-size:13px}
+@media(max-width:640px){.bar{grid-template-columns:130px 1fr 50px;font-size:13px}h1{font-size:30px}}
+</style>
+<nav><a href=#top>Overview</a><a href=#pipeline>From footprint to rooms</a><a href=#compare>Models</a><a href=#reliability>Reliability</a><a href=#geo>Geography</a><a href=#limits>Limits</a></nav>
+<header id=top><h1>From Orbit to Room</h1><p class=sub>Toward geospatial digital twins from architectural drawings and global building footprints<br>Dave MacDonald and Ryan Daugherty, University of California, Davis · draft, under author review</p>
+<div class=cards><div class=card><b>0.818</b><span>macro room F1 at IoU 0.5, five-network Raster2Seq vote, 127 validation tiles from 25 buildings</span></div>
+<div class=card><b>567</b><span>institutional drawing pages paired with 29,406 CAD-derived room polygons</span></div>
+<div class=card><b>55,460</b><span>predicted rooms on 1,337 floors of 806 buildings (coverage, not verified accuracy)</span></div>
+<div class=card><b>5</b><span>neural model families investigated; four in the common comparison</span></div></div></header>
+<section id=pipeline><h2>From footprint to rooms</h2><figure><img src=figures/rmi_progression.png alt="Footprint, aerial photo, drawing, predicted rooms and floors for one RMI building"><figcaption>Unverified model output on drawings from the training split. Placement is the solver's own acceptance, not a survey.</figcaption></figure>
+<figure><img src=figures/method.png alt="Method diagram"><figcaption>Method overview.</figcaption></figure>
+<figure><img src=figures/rmi_scene.png alt="3-D scene with solar arrays"><figcaption>Demonstration 3-D scene; solar arrays and heights are estimates.</figcaption></figure></section>
+<section id=compare><h2>Model comparison</h2><p class=sub>Full pipelines with their own decoders, one checkpoint each; validation data.</p>
+<div class=tabs><button data-k=0 aria-pressed=true>Macro F1 @0.5</button> <button data-k=1>Macro F1 @0.7</button> <button data-k=2>Pooled F1 @0.5</button> <button data-k=3>Pooled F1 @0.7</button></div><div id=bars></div>
+<p class=note>Differences between Raster2Seq and MitUNet-200 or the U-Net are unresolved; that does not show they are equivalent.</p>
+<figure><img src=figures/rmi_pipelines.png alt="Four pipelines on one drawing"><figcaption>Stored output of four campus-trained pipelines on one training-split drawing. Counts are outputs, not accuracy.</figcaption></figure>
+<figure><img src=figures/training_raster2seq_mitunet.png alt="Training studies for Raster2Seq and MitUNet"></figure><figure><img src=figures/training_unet_cubicasa.png alt="Training studies for U-Net and CubiCasa5K"></figure></section>
+<section id=reliability><h2>Agreement and deployment</h2><p class=sub>Precision at IoU 0.5 rises with the number of pipelines that support a room. This is not a calibrated confidence.</p><div id=agree></div>
+<figure><img src=figures/recovery_patterns.png alt="Which pipelines recover which rooms"></figure>
+<p class=sub>Cutting drawing windows without reference geometry lowers mean pooled F1:</p><div id=deploy></div><figure><img src=figures/views_and_windows.png alt="Views and windows study"></figure></section>
+<section id=geo><h2>Geography and provenance</h2><p class=sub>Placement is limited by footprint identity, shape and orientation ambiguity. Acceptance by the solver does not identify a building.</p>
+<figure><img src=figures/wrong_footprint_roc.png alt="Wrong-footprint control"></figure><figure><img src=figures/provenance_coverage.png alt="Rooms by provenance condition"><figcaption>Coverage counts, not verified accuracy.</figcaption></figure></section>
+<section id=limits><h2>What these results do not show</h2><ul><li>All campus scores are validation results that also informed selection. No test score is reported.</li><li>Printed lettering was reduced, not removed, from model input.</li><li>Evaluation tiles are cut using reference geometry that deployment does not have.</li><li>The external apartment-site experiment is preliminary: one site, 40 reference rooms.</li><li>Trained weights and the reconstruction platform are not part of this release.</li></ul></section>
+<footer>All rights reserved; see LICENSE. Draft.</footer><dialog id=z><img alt="enlarged figure"></dialog>
+<script>
+const M=[["Raster2Seq",[.8146,.7018,.8026,.6790]],["MitUNet, 200 epochs",[.7908,.6819,.7835,.6757]],["ResNet34 U-Net",[.7879,.6883,.7852,.6864]],["MitUNet, 40 epochs",[.7571,.6295,.7451,.6178]],["CubiCasa5K",[.6681,.5266,.6531,.5198]]];
+const row=(n,v,alt)=>`<div class="bar${alt?' alt':''}"><span>${n}</span><span><i style="width:${v*100}%"></i></span><span>${v.toFixed(3)}</span></div>`;
+const show=k=>{bars.innerHTML=M.map(([n,v])=>row(n,v[k])).join('');document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);
+agree.innerHTML=[.085,.317,.626,.788,.953].map((v,i)=>row(`${i+1} of 5 pipelines`,v)).join('');
+deploy.innerHTML=row('Reference-aligned tiles',.7512)+row('Windows without reference',.5977,1);
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{z.firstElementChild.src=i.src;z.showModal()});z.onclick=()=>z.close();
+</script></html>
