@@ -33,7 +33,7 @@ provenance of each recorded.
 
 ![From campus footprint to predicted rooms and floors, RMI](figures/rmi_progression.png)
 
-**Unverified model output.** Rooms in (d) to (f) are stored predictions of the campus-adapted Raster2Seq pipeline (one network,
+**About this figure.** Rooms in (d) to (f) are stored predictions of the campus-adapted Raster2Seq pipeline (one network,
 three views, two-of-three vote). These drawings are recorded in the training split, so nothing here measures accuracy. Printed
 text was not reliably removed from the model inputs (floors 2 and 3 were run on text-exposed input). Placement comes from the
 solver's own acceptance rule, not a survey; the footprint and rooms are shifted for display to match the aerial image. Floor
