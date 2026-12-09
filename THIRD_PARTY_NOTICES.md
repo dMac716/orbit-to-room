@@ -1,4 +1,4 @@
-# DRAFT third-party notices
+# Third-party notices
 
 Nothing below is redistributed here and nothing is relicensed. License labels are those shown by the hosting service or the
 source on 2026-12-08; check each before relying on it.

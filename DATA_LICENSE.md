@@ -1,6 +1,6 @@
-# DRAFT demonstration dataset terms (not in effect; no dataset has been released)
+# Demonstration dataset terms (no dataset has been released yet)
 
-Pending author approval and confirmation of redistribution rights. Not reviewed by a lawyer.
+These terms will apply to any demonstration dataset released later, subject to confirmation of redistribution rights. Not reviewed by a lawyer.
 
 For the future `orbit-to-room-demo` dataset:
 

@@ -4,7 +4,7 @@ Dave MacDonald and Ryan Daugherty, University of California, Davis
 
 > **This repository is provided for noncommercial academic research and educational purposes under a restrictive source-available license. Commercial use, redistribution, and commercial integration require prior written authorization from the applicable rights holders. Trained model checkpoints and production infrastructure are not included in this release.**
 
-This is the companion repository of the paper: a limited research release, not the full reconstruction platform. Draft, under author review.
+This is the companion repository of the paper: a limited research release, not the full reconstruction platform. Maintained by the authors.
 
 **Contents:** [At a glance](#at-a-glance) · [From footprint to rooms](#from-footprint-to-rooms) · [Method](#method) · [Models](#model-families-investigated) · [Next](#what-we-will-pursue) · [Results](#cross-model-comparison) · [Agreement](#agreement-as-a-reliability-signal) · [Deployment](#deployment-degradation) · [Geography](#geographic-registration-and-footprints) · [Scope](#scope-of-the-evidence) · [Run the code](#quick-start)
 
@@ -247,5 +247,5 @@ python -m pytest -q
 
 ## Release status
 
-Initial limited release (draft). Apart from a few selected campus graphics and the anonymous per-tile counts, no institutional drawings, reference geometry, model predictions on institutional data or
+Initial limited release. Apart from a few selected campus graphics and the anonymous per-tile counts, no institutional drawings, reference geometry, model predictions on institutional data or
 trained weights are included. [results/](results/) recomputes the headline statistics from per-tile counts; it does not reproduce inference or the reference labels. [protocol/](protocol/) holds the matching and voting code.
