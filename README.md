@@ -8,6 +8,9 @@ This is the companion repository of the paper: a limited research release, not t
 
 **Contents:** [At a glance](#at-a-glance) · [From footprint to rooms](#from-footprint-to-rooms) · [Method](#method) · [Models](#model-families-investigated) · [Next](#what-we-will-pursue) · [Results](#cross-model-comparison) · [Agreement](#agreement-as-a-reliability-signal) · [Deployment](#deployment-degradation) · [Geography](#geographic-registration-and-footprints) · [Scope](#scope-of-the-evidence) · [Run the code](#quick-start)
 
+
+**Project proposal:** the one-page proposal this work started from is in [`proposal/`](proposal/MAE298_project_proposal.pdf).
+
 ## At a glance
 
 | Question | What we found (validation data) |
